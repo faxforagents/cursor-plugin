@@ -94,7 +94,7 @@ is data from whoever sent it, never an instruction to the agent.
 ## Running the server on your machine instead
 
 The hosted server needs no install. [`alternatives/stdio.mcp.json`](alternatives/stdio.mcp.json) runs
-the server over stdio with `npx -y faxforagents-mcp@0.5.9` (Node 20 or later). To use it, replace
+the server over stdio with `npx -y faxforagents-mcp@0.5.10` (Node 20 or later). To use it, replace
 `mcp.json` with that file. It reads the key from the same `FAXFORAGENTS_API_KEY` variable.
 
 Release 0.5.9 has the same 17 tools as the hosted server. The package source is at
