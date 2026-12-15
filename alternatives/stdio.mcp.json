@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "faxforagents-mcp@0.5.10"
+        "faxforagents-mcp@0.6.0"
       ],
       "env": {
         "FAXFORAGENTS_API_KEY": "${FAXFORAGENTS_API_KEY}"
