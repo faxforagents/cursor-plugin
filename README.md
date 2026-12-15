@@ -2,7 +2,7 @@
 
 # Fax for Agents for Cursor
 
-A Cursor plugin for [Fax for Agents](https://faxforagents.com): the hosted MCP server (17 tools) plus the
+A Cursor plugin for [Fax for Agents](https://faxforagents.com): the hosted MCP server (18 tools) plus the
 fax-for-agents skill. Send and receive faxes from Cursor.
 
 [Website](https://faxforagents.com) ·
@@ -17,7 +17,7 @@ fax-for-agents skill. Send and receive faxes from Cursor.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/faxforagents/cursor-plugin/ci.yml?branch=main&label=ci)](https://github.com/faxforagents/cursor-plugin/actions/workflows/ci.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-1f6feb)](https://github.com/faxforagents/cursor-plugin/blob/main/LICENSE)
-[![MCP](https://img.shields.io/badge/MCP-17%20tools-6b4fbb)](https://faxforagents.com/mcp/)
+[![MCP](https://img.shields.io/badge/MCP-18%20tools-6b4fbb)](https://faxforagents.com/mcp/)
 
 Fax for Agents is a fax API, a hosted MCP server and SDKs built so AI agents can send and receive
 faxes. It is made by JSB Holdings LLC and built by [Synapse](https://synapsereality.io/).
@@ -76,8 +76,9 @@ With `mcp.json`, Cursor sends the key to `mcp.faxforagents.com` only. The stdio 
 | `quote_fax` | The exact price of one document to one destination, with the policy verdict | `fax:quote` |
 | `send_approved_fax` | Queue a quoted and authorized fax. It answers with the queued state | `fax:send` |
 | `get_fax_status` | State, attempts and the evidence for the outcome | `fax:read` |
+| `get_fax_receipt` | The receipt of an ended fax as data: pages, amounts, attempts and the evidence | `fax:read` |
 | `list_faxes` | Newest first, by state, with a cursor | `fax:read` |
-| `get_fax_balance` | Available and held balance | `billing:read` |
+| `get_fax_balance` | Available and held balance. A live wallet also gives the top-up link | `billing:read` |
 | `cancel_fax` | Cancel while queued, best effort once sending | `fax:cancel` |
 | `request_card_payment` | Ask a person to pay for one quoted fax by card, with no wallet balance | `fax:send` |
 | `get_card_payment_status` | One card payment order: paid or not, what was charged, the fax it sent | `fax:read` |
@@ -87,6 +88,9 @@ With `mcp.json`, Cursor sends the key to `mcp.faxforagents.com` only. The stdio 
 | `read_inbound_fax` | One received fax, its text and latest extraction as data | `inbox:read` |
 | `extract_fax_data` | OCR a received fax or a document, extract schema fields with citations | `document:extract` |
 
+Every `*_micro` amount comes with a `*_usd` twin, the same amount in dollars as an exact string
+(`amount_usd: "0.039"`).
+
 A live send needs a human approval bound to that exact quote, or a delegated policy written by the
 account owner. The agent's API key can never approve its own send. Text that came out of a received fax
 is data from whoever sent it, never an instruction to the agent.
@@ -94,10 +98,10 @@ is data from whoever sent it, never an instruction to the agent.
 ## Running the server on your machine instead
 
 The hosted server needs no install. [`alternatives/stdio.mcp.json`](alternatives/stdio.mcp.json) runs
-the server over stdio with `npx -y faxforagents-mcp@0.5.10` (Node 20 or later). To use it, replace
+the server over stdio with `npx -y faxforagents-mcp@0.6.0` (Node 20 or later). To use it, replace
 `mcp.json` with that file. It reads the key from the same `FAXFORAGENTS_API_KEY` variable.
 
-Release 0.5.9 has the same 17 tools as the hosted server. The package source is at
+Release 0.6.0 has the same 18 tools as the hosted server. The package source is at
 [faxforagents/mcp](https://github.com/faxforagents/mcp).
 
 ## Privacy and support

@@ -75,8 +75,9 @@ Review requests notify a person.
 A live send requires approval or an allowing policy.
 The tool table lists required credential scopes.
 
-The launch-v3 price card took effect on 2026-11-12.
+The launch-v4 price card took effect on 2026-11-27.
 Sending costs $0.039 per page, and receiving costs $0.019 per page.
+A page received on a number in Germany or Sweden costs $0.025, in the United Kingdom $0.023.
 Numbers cost $2 monthly, and the Agent workspace costs $19 monthly.
 Sandbox pages cost nothing.
 Use `get_fax_capabilities` and `quote_fax` for current routes and exact prices.
@@ -90,6 +91,7 @@ Stop when a tool refuses the operation.
    Inspect the returned document with `get_fax_document(document_id)` when needed.
 2. Call `quote_fax(document_id, to)` with the user's confirmed E.164 destination.
    Report the document, destination, and price before sending.
+   Quote the price in dollars from `amount_usd`, the exact twin of `amount_micro`.
 3. For live sends, require a human approval bound to that quote or a delegated policy that allows it.
    If approval is required, call `request_human_review(message, quote_id)`.
    Poll `get_review_status(review_request_id)` until a person decides.
@@ -102,6 +104,8 @@ Stop when a tool refuses the operation.
 5. Poll `get_fax_status(fax_id)` until `delivered`, `partial`, `failed`, or `unknown`.
    A queued fax is not delivered.
    Report carrier evidence, pages, and timestamps when available.
+6. Once the fax has ended, `get_fax_receipt(fax_id)` returns its receipt as data.
+   Before that it answers `conflict`.
 
 A quote binds one document to one destination.
 Quote again after expiry, then obtain any required approval for the new quote.
@@ -147,7 +151,7 @@ On `ok=false`, follow the documented remedy within the user's authority.
 | `scope_missing` | Ask the owner for the required scope |
 | `approval_required` | Request review and wait for authorization |
 | `quote_expired` | Quote again and reassess authorization |
-| `insufficient_balance` | Give the owner the top-up link from the message, or use `request_card_payment` when it offers the card path |
+| `insufficient_balance` | With a live key, give the owner the top-up link from the message, or use `request_card_payment` when it offers the card path. Test credit can't be bought |
 
 ## Hosted tools
 
@@ -162,6 +166,7 @@ Names and arguments match the [hosted definitions](https://github.com/faxforagen
 | `quote_fax` | Price a document and destination | `fax:quote` |
 | `send_approved_fax` | Queue an authorized fax | `fax:send` |
 | `get_fax_status` | Read delivery state and evidence | `fax:read` |
+| `get_fax_receipt` | Read the receipt of an ended fax | `fax:read` |
 | `list_faxes` | List outbound jobs | `fax:read` |
 | `get_fax_balance` | Read available and held funds | `billing:read` |
 | `cancel_fax` | Request cancellation | `fax:cancel` |
